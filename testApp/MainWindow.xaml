@@ -1,0 +1,223 @@
+﻿<Window x:Class="testApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Столица" Height="850" Width="1508"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#3498DB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#2ECC71"/>
+        </Style>
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#E74C3C"/>
+        </Style>
+        <Style x:Key="WarningButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#F39C12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 0: Заголовок -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Столица" FontSize="22" FontWeight="Bold"/>
+            <TextBlock x:Name="UserLabel" Grid.Column="2" FontSize="12" VerticalAlignment="Center"/>
+            <Button x:Name="LogoutBtn" Grid.Column="3" Content="Выход" Width="70" Height="28" Click="LogoutBtn_Click" Margin="10,0,0,0"/>
+        </Grid>
+
+        <!-- 1: Карточки статистики -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="0,0,10,0">
+                <StackPanel Margin="10" Orientation="Horizontal">
+                    <Border Background="#3498DB" Width="35" Height="35">
+                        <TextBlock Text="👥" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0">
+                        <TextBlock x:Name="StatSellers" Text="0" FontSize="18" FontWeight="Bold"/>
+                        <TextBlock Text="Продавцов" FontSize="10"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="5,0,5,0">
+                <StackPanel Margin="10" Orientation="Horizontal">
+                    <Border Background="#2ECC71" Width="35" Height="35">
+                        <TextBlock Text="👤" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0">
+                        <TextBlock x:Name="StatCustomers" Text="0" FontSize="18" FontWeight="Bold"/>
+                        <TextBlock Text="Клиентов" FontSize="10"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="5,0,5,0">
+                <StackPanel Margin="10" Orientation="Horizontal">
+                    <Border Background="#E67E22" Width="35" Height="35">
+                        <TextBlock Text="📦" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0">
+                        <TextBlock x:Name="StatProducts" Text="0" FontSize="18" FontWeight="Bold"/>
+                        <TextBlock Text="Товаров" FontSize="10"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="3" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="10,0,0,0">
+                <StackPanel Margin="10" Orientation="Horizontal">
+                    <Border Background="#9B59B6" Width="35" Height="35">
+                        <TextBlock Text="💰" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0">
+                        <TextBlock x:Name="StatSales" Text="0" FontSize="18" FontWeight="Bold"/>
+                        <TextBlock Text="Продаж" FontSize="10"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- 2: Кнопки таблиц -->
+        <WrapPanel Grid.Row="2" Margin="0,0,0,10">
+            <Button x:Name="BtnSellers" Content="Продавцы" Width="110" Height="32" Background="#3498DB" Foreground="White" Click="BtnSellers_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnCustomers" Content="Клиенты" Width="110" Height="32" Background="#2ECC71" Foreground="White" Click="BtnCustomers_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnProducts" Content="Товары" Width="110" Height="32" Background="#E67E22" Foreground="White" Click="BtnProducts_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnSales" Content="Продажи" Width="110" Height="32" Background="#9B59B6" Foreground="White" Click="BtnSales_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Separator Width="1" Background="LightGray" Margin="50,5,10,5"/>
+            <Button x:Name="BtnCountry" Content="Страны" Width="100" Height="32" Background="#1ABC9C" Foreground="White" Click="BtnCountry_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnCity" Content="Города" Width="100" Height="32" Background="#16A085" Foreground="White" Click="BtnCity_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnStreet" Content="Улицы" Width="100" Height="32" Background="#27AE60" Foreground="White" Click="BtnStreet_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnBank" Content="Банки" Width="100" Height="32" Background="#F1C40F" Foreground="#2C3E50" Click="BtnBank_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnCategory" Content="Категории" Width="110" Height="32" Background="#8E44AD" Foreground="White" Click="BtnCategory_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnUnit" Content="Единицы" Width="100" Height="32" Background="#16A085" Foreground="White" Click="BtnUnit_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnProductName" Content="Названия товаров" Width="140" Height="32" Background="#8E44AD" Foreground="White" Click="BtnProductName_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="BtnUsers" Content="Пользователи" Width="120" Height="32" Background="#E74C3C" Foreground="White" Click="BtnUsers_Click" Margin="0,0,8,5" FontWeight="SemiBold" Cursor="Hand"/>
+        </WrapPanel>
+
+        <!-- 3: Кнопки действий и отчёты -->
+        <WrapPanel Grid.Row="3" Margin="0,0,0,10">
+            <Button x:Name="BtnAdd" Content="Добавить" Width="100" Height="32" Style="{StaticResource SuccessButton}" Click="AddRow_Click"/>
+            <Button x:Name="BtnDelete" Content="Удалить" Width="90" Height="32" Style="{StaticResource DangerButton}" Click="DeleteRow_Click"/>
+            <Button x:Name="BtnSave" Content="Сохранить" Width="100" Height="32" Style="{StaticResource ActionButton}" Click="Save_Click"/>
+            <Button x:Name="BtnRefresh" Content="Обновить" Width="100" Height="32" Style="{StaticResource WarningButton}" Click="Refresh_Click"/>
+            <Separator Width="1" Background="LightGray" Margin="103,5,15,5"/>
+            <Button x:Name="ReportBestSellerBtn" Content="Лучшие продавцы" Width="140" Height="32" Background="#E67E22" Foreground="White" Click="ReportBestSeller_Click" Margin="0,0,5,0" FontWeight="SemiBold" Cursor="Hand"/>
+            <Button x:Name="ReportTopProductsBtn" Content="Топ товаров" Width="120" Height="32" Background="#1ABC9C" Foreground="White" Click="ReportTopProducts_Click" Margin="0,0,5,0" FontWeight="SemiBold" Cursor="Hand"/>
+        </WrapPanel>
+
+        <!-- 4: Простой поиск -->
+        <WrapPanel Grid.Row="4" Margin="0,0,0,10">
+            <Border Width="1" Background="LightGray" Margin="0,5"/>
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+            <ComboBox x:Name="SearchColumn" Width="130" Height="30" Margin="5,0"/>
+            <ComboBox x:Name="SearchOperation" Width="70" Height="30" Margin="5,0">
+                <ComboBoxItem Content="=" IsSelected="True"/>
+                <ComboBoxItem Content="&gt;"/>
+                <ComboBoxItem Content="&lt;"/>
+                <ComboBoxItem Content="&gt;="/>
+                <ComboBoxItem Content="&lt;="/>
+                <ComboBoxItem Content="LIKE"/>
+            </ComboBox>
+            <TextBox x:Name="SearchValue" Width="150" Height="30" Margin="5,0" TextChanged="SearchValue_TextChanged"/>
+            <Button x:Name="SearchClear" Content="Сброс" Width="70" Height="30" Click="SearchClear_Click"/>
+            <Border Width="1" Background="LightGray" Margin="15,5"/>
+            <CheckBox x:Name="AdvancedSearchMode" Content="Расширенный поиск (2 столбца)" VerticalAlignment="Center" Margin="10,0" Click="AdvancedSearchMode_Click"/>
+        </WrapPanel>
+
+        <!-- 5: Расширенный поиск -->
+        <Border x:Name="AdvancedSearchBorder" Grid.Row="5" Background="#F9FAFB" BorderBrush="LightGray" BorderThickness="1" Padding="15" Margin="0,0,0,10" Visibility="Collapsed">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5">
+                    <TextBlock Text="Условие 1:" Width="70" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="AdvColumn1" Width="130" Height="30" Margin="5,0"/>
+                    <ComboBox x:Name="AdvOperation1" Width="70" Height="30" Margin="5,0">
+                        <ComboBoxItem Content="="/>
+                        <ComboBoxItem Content="&gt;"/>
+                        <ComboBoxItem Content="&lt;"/>
+                        <ComboBoxItem Content="&gt;="/>
+                        <ComboBoxItem Content="&lt;="/>
+                        <ComboBoxItem Content="LIKE"/>
+                    </ComboBox>
+                    <TextBox x:Name="AdvValue1" Width="150" Height="30" Margin="5,0"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5">
+                    <TextBlock Text="Логика:" Width="70" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="AdvLogic" Width="80" Height="30" Margin="5,0">
+                        <ComboBoxItem Content="AND" IsSelected="True"/>
+                        <ComboBoxItem Content="OR"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5">
+                    <TextBlock Text="Условие 2:" Width="70" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="AdvColumn2" Width="130" Height="30" Margin="5,0"/>
+                    <ComboBox x:Name="AdvOperation2" Width="70" Height="30" Margin="5,0">
+                        <ComboBoxItem Content="="/>
+                        <ComboBoxItem Content="&gt;"/>
+                        <ComboBoxItem Content="&lt;"/>
+                        <ComboBoxItem Content="&gt;="/>
+                        <ComboBoxItem Content="&lt;="/>
+                        <ComboBoxItem Content="LIKE"/>
+                    </ComboBox>
+                    <TextBox x:Name="AdvValue2" Width="150" Height="30" Margin="5,0"/>
+                </StackPanel>
+                <StackPanel Grid.Row="3" HorizontalAlignment="Center" Margin="0,15,0,5">
+                    <Button x:Name="AdvSearchBtn" Content="Найти (AND/OR)" Width="140" Height="35" Background="#3498DB" Foreground="White" Click="AdvSearchBtn_Click" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 6: DataGrid -->
+        <DataGrid x:Name="MainDataGrid" Grid.Row="6" 
+                  AutoGenerateColumns="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  RowHeight="35"
+                  FontSize="12"
+                  Margin="0,0,0,10"
+                  AlternatingRowBackground="#F9FAFB"
+                  CellEditEnding="MainDataGrid_CellEditEnding"/>
+
+        <!-- 7: Статус -->
+        <Border Grid.Row="7" Background="White" BorderBrush="LightGray" BorderThickness="1" Padding="10,5">
+            <Grid>
+                <TextBlock x:Name="StatusText" Text="Готово" FontSize="11"/>
+                <TextBlock x:Name="RowCountText" HorizontalAlignment="Right" FontSize="11"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
